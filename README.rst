@@ -108,7 +108,7 @@ Usage Example
 		left_pressure = ctrl_pad.l_shoulder.LEFT_FORCE
 		right_pressure = ctrl_pad.r_shoulder.RIGHT_FORCE
 		print("joystick_l = {},{}".format(left_x, left_y))
-		print("joystick_r = {},{}".format(right_X, left_y))
+		print("joystick_r = {},{}".format(right_x, right_y))
 		print("left shoulder = {}".format(left_pressure))
 		print("right shoulder = {}".format(right_pressure))
 		if ctrl_pad.buttons.A:

@@ -17,7 +17,7 @@ while True:
     left_pressure = ctrl_pad.l_shoulder.LEFT_FORCE
     right_pressure = ctrl_pad.r_shoulder.RIGHT_FORCE
     print(f"joystick_l = {left_x},{left_y}")
-    print(f"joystick_r = {right_x},{left_y}")
+    print(f"joystick_r = {right_x},{right_y}")
     print(f"left shoulder = {left_pressure}")
     print(f"right shoulder = {right_pressure}")
     if ctrl_pad.buttons.A:
