@@ -1,10 +1,13 @@
 # SPDX-FileCopyrightText: 2023 Liz Clark for Adafruit Industries
 # SPDX-License-Identifier: MIT
 
+import sys
+
 import adafruit_ili9341
 import board
 import displayio
 import simpleio
+import supervisor
 import terminalio
 from adafruit_display_shapes.circle import Circle
 from adafruit_display_text import label
@@ -12,7 +15,11 @@ from fourwire import FourWire
 
 import adafruit_wii_classic
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 spi = board.SPI()
 tft_cs = board.A2
@@ -20,6 +27,9 @@ tft_dc = board.A1
 
 display_bus = FourWire(spi, command=tft_dc, chip_select=tft_cs, reset=board.A3)
 display = adafruit_ili9341.ILI9341(display_bus, width=320, height=240)
+# Show the REPL and errors on this display.
+if sys.implementation.version[0] >= 11:
+    supervisor.runtime.display = display
 
 bg = displayio.OnDiskBitmap("/wii_classic.bmp")
 bg_tilegrid = displayio.TileGrid(bg, pixel_shader=bg.pixel_shader)
